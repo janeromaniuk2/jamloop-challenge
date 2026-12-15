@@ -1,0 +1,2 @@
+# Page objects keep one-line locator getters; Prettier would expand them.
+test/pageobjects/

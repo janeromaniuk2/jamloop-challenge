@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "e2e:serve": "(pnpm build --no-lint || pnpm build --no-lint || pnpm build --no-lint) && pnpm start -p 3100",
+    "wdio": "wdio run ./wdio.conf.mjs",
+    "test:e2e": "start-server-and-test e2e:serve http://localhost:3100 wdio",
+    "test:spec": "wdio run ./wdio.conf.mjs --baseUrl http://localhost:3000 --spec"
   },
   "dependencies": {
     "@emotion/cache": "11.14.0",
@@ -33,11 +37,17 @@
     "@types/node": "20.17.16",
     "@types/react": "19.0.8",
     "@types/react-dom": "19.0.3",
+    "@wdio/cli": "^10.2.0",
+    "@wdio/globals": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
     "eslint": "9.19.0",
     "eslint-config-next": "15.1.6",
     "eslint-plugin-check-file": "3.0.0",
     "postcss": "8.5.1",
     "prettier": "3.4.2",
+    "start-server-and-test": "3.0.13",
     "typescript": "5.7.3"
   },
   "pnpm": {
