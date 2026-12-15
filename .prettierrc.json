@@ -1,0 +1,8 @@
+{
+  "overrides": [
+    {
+      "files": ["test/**/*.mjs", "wdio.conf.mjs"],
+      "options": { "singleQuote": true, "semi": false }
+    }
+  ]
+}
